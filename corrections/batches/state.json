@@ -1,0 +1,17 @@
+{
+  "batches": {
+    "batch-0001": {
+      "status": "applied",
+      "chapters": [
+        1
+      ],
+      "file": "corrections/batches/in/batch-0001.json",
+      "created_at": "2026-11-27T14:24:21",
+      "applied_at": "2026-11-27T16:31:36",
+      "edited_chapters": [
+        1
+      ]
+    }
+  },
+  "next_index": 2
+}

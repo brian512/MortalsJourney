@@ -1,0 +1,85 @@
+{
+  "source": "data/00_official/qidian-107580.json",
+  "source_url": "https://www.qidian.com/book/107580/",
+  "aligned_at": "2026-11-27",
+  "note": "起点目录共 11 卷。第 1–3 卷取自页面免费分组，第 4–11 卷取自 VIP 章节标题里的分卷前缀；start_title 是底本中用于定位卷首的章名。",
+  "volumes": [
+    {
+      "number": 1,
+      "name": "七玄门风云",
+      "official_label": "第一卷 七玄门风云",
+      "official_start_num": 1,
+      "start_title": "山边小村"
+    },
+    {
+      "number": 2,
+      "name": "初踏修仙路",
+      "official_label": "第二卷 初踏修仙路",
+      "official_start_num": 100,
+      "start_title": "嘉元城"
+    },
+    {
+      "number": 3,
+      "name": "魔道入侵",
+      "official_label": "第三卷 魔道入侵",
+      "official_start_num": 172,
+      "start_title": "选择"
+    },
+    {
+      "number": 4,
+      "name": "风起海外",
+      "official_label": "第四卷 风起海外",
+      "official_start_num": 364,
+      "start_title": "孤岛、巨舟"
+    },
+    {
+      "number": 5,
+      "name": "名震一方",
+      "official_label": "第五卷 名震一方",
+      "official_start_num": 593,
+      "start_title": "委身之举"
+    },
+    {
+      "number": 6,
+      "name": "通天灵宝",
+      "official_label": "第六卷 通天灵宝",
+      "official_start_num": 793,
+      "start_title": "坠魔之地"
+    },
+    {
+      "number": 7,
+      "name": "纵横人界",
+      "official_label": "第七卷 纵横人界",
+      "official_start_num": 1121,
+      "start_title": "重返故地"
+    },
+    {
+      "number": 8,
+      "name": "初入灵界",
+      "official_label": "第八卷 初入灵界",
+      "official_start_num": 1262,
+      "start_title": "陌生之地"
+    },
+    {
+      "number": 9,
+      "name": "灵界百族",
+      "official_label": "第九卷 灵界百族",
+      "official_start_num": 1354,
+      "start_title": "任务"
+    },
+    {
+      "number": 10,
+      "name": "魔界之战",
+      "official_label": "第十卷 魔界之战",
+      "official_start_num": 1747,
+      "start_title": "雷阵"
+    },
+    {
+      "number": 11,
+      "name": "真仙降世",
+      "official_label": "第十一卷 真仙降世",
+      "official_start_num": 2171,
+      "start_title": "闭关"
+    }
+  ]
+}

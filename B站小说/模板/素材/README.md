@@ -1,0 +1,6 @@
+# 素材
+
+- 原始字幕：`epXXX.srt` / `.ass` / B 站 JSON
+- `台词.json`：`anim.py ingest` 生成
+- `场景.json`：`anim.py outline` 生成
+- `导入记录.json`：素材来源

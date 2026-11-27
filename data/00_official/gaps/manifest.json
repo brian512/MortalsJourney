@@ -1,0 +1,55 @@
+{
+  "fetched_at": "2026-11-27",
+  "source": "天涯书库（tianyashuku.net）",
+  "note": "起点 VIP 正文的第三方镜像；仅用于本项目底本补齐，入库前需校勘。",
+  "files": [
+    {
+      "file": "0582-妖文再现.txt",
+      "chars": 2804,
+      "paragraphs": 66,
+      "source": "https://tianyashuku.net/wangluo/1622/"
+    },
+    {
+      "file": "1229-斩杀大修.txt",
+      "chars": 3155,
+      "paragraphs": 60,
+      "source": "https://tianyashuku.net/wangluo/1622/"
+    },
+    {
+      "file": "1618-奇毒再现.txt",
+      "chars": 3141,
+      "paragraphs": 82,
+      "source": "https://tianyashuku.net/wangluo/1622/"
+    },
+    {
+      "file": "1619-杀戮.txt",
+      "chars": 3108,
+      "paragraphs": 92,
+      "source": "https://tianyashuku.net/wangluo/1622/"
+    },
+    {
+      "file": "1620-意外来客.txt",
+      "chars": 3030,
+      "paragraphs": 76,
+      "source": "https://tianyashuku.net/wangluo/1622/"
+    },
+    {
+      "file": "2110-蟹道人.txt",
+      "chars": 3106,
+      "paragraphs": 61,
+      "source": "https://tianyashuku.net/wangluo/1622/"
+    },
+    {
+      "file": "2153-任务.txt",
+      "chars": 3051,
+      "paragraphs": 49,
+      "source": "https://tianyashuku.net/wangluo/1622/"
+    },
+    {
+      "file": "2370-回归.txt",
+      "chars": 3060,
+      "paragraphs": 75,
+      "source": "https://tianyashuku.net/wangluo/1622/"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "note": "高置信、可自动应用的校勘规则。每条规则都必须能在上下文中唯一定位，禁止加入会误伤正常词句的宽泛替换。",
+  "rules": [
+    {"id": "hanli-ocr", "pattern": "韩(理|悝|丽)", "replace": "韩立", "note": "主角名 OCR 错写"},
+    {"id": "shihou", "pattern": "时侯", "replace": "时候", "note": "时候误写"},
+    {"id": "zenma", "pattern": "怎吗", "replace": "怎么", "note": "怎么误写"},
+    {"id": "shenma", "pattern": "什吗", "replace": "什么", "note": "什么误写"},
+    {"id": "nama", "pattern": "那吗", "replace": "那么", "note": "那么误写"},
+    {"id": "duoma", "pattern": "多吗", "replace": "多么", "note": "多么误写"},
+    {"id": "yinggai", "pattern": "因该", "replace": "应该", "note": "应该误写"},
+    {"id": "zaici", "pattern": "在次", "replace": "再次", "note": "再次误写"},
+    {"id": "yankuang", "pattern": "眼框", "replace": "眼眶", "note": "眼眶误写"},
+    {"id": "xiuzhe", "pattern": "锈着", "replace": "绣着", "note": "绣着误写"},
+    {"id": "chishou", "pattern": "赤授空拳", "replace": "赤手空拳", "note": "成语误写"},
+    {"id": "zeng-variant", "pattern": "増", "replace": "增", "note": "异体字统一"},
+    {"id": "dai-variant", "pattern": "帯", "replace": "带", "note": "异体字统一"},
+    {"id": "dongti", "pattern": "侗体", "replace": "胴体", "note": "胴体误写"},
+    {"id": "shashoujian", "pattern": "杀手锕", "replace": "杀手锏", "note": "杀手锏误写"},
+    {"id": "powei", "pattern": "陂为", "replace": "颇为", "note": "颇为误写"},
+    {"id": "yaoyan", "pattern": "堞眼", "replace": "耀眼", "note": "耀眼误写"},
+    {"id": "zhuisu", "pattern": "追朔", "replace": "追溯", "note": "追溯误写"},
+    {"id": "yikuai", "pattern": "一快(?=[黑鲜红黄蓝紫青绿灰金玉])", "replace": "一块", "note": "一块 + 颜色/材质名词"},
+    {"id": "halfwidth-comma", "pattern": "(?<=[\\u4e00-\\u9fa5])[,](?=[\\u4e00-\\u9fa5])", "replace": "，", "note": "中文之间的半角逗号"},
+    {"id": "halfwidth-period", "pattern": "(?<=[\\u4e00-\\u9fa5])\\.(?=[\\u4e00-\\u9fa5])", "replace": "。", "note": "中文之间的半角句号"},
+    {"id": "halfwidth-excl", "pattern": "(?<=[\\u4e00-\\u9fa5])[!](?=[\\u4e00-\\u9fa5“”])", "replace": "！", "note": "中文之间的半角感叹号"},
+    {"id": "halfwidth-quest", "pattern": "(?<=[\\u4e00-\\u9fa5])[?](?=[\\u4e00-\\u9fa5“”])", "replace": "？", "note": "中文之间的半角问号"}
+  ]
+}

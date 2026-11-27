@@ -1,0 +1,71 @@
+---
+description: "凡人工坊项目总则：目录分层、语料来源、工具命令与改动纪律。任何会话都适用。"
+alwaysApply: true
+---
+
+# 凡人工坊 · 项目总则
+
+本工程围绕《凡人修仙传》做四件事：原著校勘、B 站动画小说化、人物主线、人物列传。
+所有工作都必须可追溯到原文，不允许凭记忆补设定。
+
+## 目录分层
+
+### 人读/交付目录（可直接打开、编辑）
+
+| 目录 | 含义 | 是否可手改 |
+|---|---|---|
+| `原著/原文/` | 底本 txt（UTF-8，已合并校勘） | 否，只经 `mj merge` 回写 |
+| `原著/章节/` | 按章拆分的 Markdown（2,434 章） | 否，由 `mj build` 生成 |
+| `原著/索引/` | 章节目录.md、章节索引.csv、章节索引.json、分卷索引.md | 否，由 `mj index` 生成 |
+| `列传/<篇>/<人物>/` | 人物志、素材、小说；篇 = 人界篇 / 灵界篇 | 是 |
+| `B站小说/第XXX集/` | 素材、工作单、成稿 | 是 |
+
+### 机器工作目录（不要手改）
+
+| 目录 | 含义 |
+|---|---|
+| `data/10_normalized/` | UTF-8 逐行文本 |
+| `data/20_canon/` | 机器底本 novel.txt、novel.jsonl |
+| `data/30_index/` | index.json、audit.json、characters.json |
+| `data/40_proofread/` | 待提交校勘稿，由 `mj fix` / `mj batch apply` 写入，`mj merge` 提交回原文 |
+| `corrections/` | 校勘规则、批次、diff 日志、被移出的感言 |
+
+## 常用命令
+
+```bash
+python3 tools/mj.py build        # 原始文本 -> 原著/章节 + 原著/索引
+python3 tools/mj.py index        # 只重导索引
+python3 tools/mj.py audit        # 生成校勘审计报告
+python3 tools/mj.py characters   # 人物索引 -> 列传/人物索引.md（按两篇分组）
+python3 tools/mj.py bio          # 按 arc 生成/补齐两篇人物目录
+python3 tools/mj.py fix          # 高置信机械校勘 -> data/40_proofread
+python3 tools/mj.py merge        # 校勘稿回写原文，重建章节/索引/底本
+python3 tools/mj.py official     # 比对起点官方目录，生成缺章清单
+python3 tools/mj.py batch new --size 6 --start 1 --end 60
+python3 tools/mj.py batch apply corrections/batches/out/batch-0001.json
+python3 tools/mj.py chapter 128
+python3 tools/mj.py timeline 韩立
+python3 tools/anim.py new --episode 1 --title "集标题"
+python3 tools/anim.py ingest B站小说/第001集/素材/ep001.srt --episode 1
+python3 tools/anim.py outline --episode 1
+python3 tools/anim.py brief 1 --write
+```
+
+## 工作纪律
+
+1. **先读后改**：改任何文件前先读；改语料前先看 `docs/报告/校勘审计.md`。
+2. **最小改动**：校勘不是润色；能不动就不动。
+3. **留痕**：任何批量修改都要有规则文件或批次日志，禁止一次性脚本悄悄改正文。
+4. **不臆造**：人物、地名、功法、法宝、时间线都必须能在底本中检索到依据；写不出来就标注"待考"。
+5. **中文输出**：文档、注释、提交说明用中文；代码标识符用英文。
+6. **原文只经工具回写**：校勘先落 `data/40_proofread/`，再由 `mj merge` 提交；不手改原文、不绕过批次。
+
+## 当前状态
+
+- 底本：2,434 章，约 713.5 万字。
+- 结构异常：源编号缺失 57 个、同号不同文 42 组、整章重复 22 处、近似重复 33 处（已丢弃后出现者）。
+- 分卷：第 1–4 卷在源文件中没有分卷标记，暂记为"未标注分卷"（649 章）。
+- 机械校勘已处理 2,308 处（413 章）；语义校勘只有第 1 章样板。
+- 人物：141 人目录（人界篇 76 / 灵界篇 65）、索引、韩立骨架、何仙师人物志、1 篇列传试写。
+- 人物分篇：词表 `arc` 决定目录归属；跨篇人物加 `cross: true`，只放主篇一处。
+- 动画：目录与工具就绪，等待字幕/台本，第 001 集为占位。

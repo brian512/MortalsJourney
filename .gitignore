@@ -1,0 +1,33 @@
+# 原始与派生全文（版权与体积原因，不入库；本地保留）
+原著/原文/
+原著/章节/
+原著/索引/章节目录.md
+原著/索引/章节索引.csv
+原著/索引/章节索引.json
+原著/索引/分卷索引.md
+
+# 机器工作目录
+data/10_normalized/
+data/20_canon/
+data/30_index/
+data/40_proofread/
+
+# 动画素材与成稿（保留目录 README 与工作单）
+B站小说/*/素材/台词.json
+B站小说/*/素材/场景.json
+B站小说/*/素材/导入记录.json
+B站小说/*/成稿/*.md
+
+# 批次输入输出与日志（由工具生成）
+corrections/batches/in/
+corrections/batches/out/
+corrections/logs/
+corrections/notes/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 系统
+.DS_Store
