@@ -17,7 +17,7 @@
 | 原著校勘 | 机械层 + 官方目录对齐；语义层待全量 | `原著/原文/`（2,439 章）、`data/40_proofread/`（待提交校勘稿） |
 | 结构整理 | 官方目录对齐 | 2,439 章，714.3 万字，广告/乱码/重复已清 |
 | 人物主线 | 方法 + 韩立骨架 | `docs/03-人物主线.md` |
-| 人物列传 | 人界篇 / 灵界篇两目录，141 人目录（含何仙师人物志）+ 1 篇试写 | `列传/` |
+| 人物列传 | 人界篇 / 灵界篇两目录，147 人目录（人界篇 82 篇人物志已成稿，灵界篇待补）+ 1 篇试写 | `列传/` |
 | 动画小说化 | 工具与目录就绪，缺素材 | `B站小说/`；等待 B 站字幕/台本 |
 
 - 底本审计：`docs/报告/校勘审计.md`
@@ -26,60 +26,79 @@
 - 人物索引：`列传/人物索引.md`
 - 待考人物体检：`docs/报告/待考人物分析.md`（旧表 40 行里 24 行不是人名），非人名清单 `docs/glossary/non_person_terms.json`
 
-## 目录
+## 仓库索引
 
-```
-原著/
-  原文/             底本 txt（UTF-8，校勘已合并）
-  章节/             按章拆分的 Markdown，共 2,439 章
-  索引/             章节目录.md、章节索引.csv、章节索引.json、分卷索引.md
-列传/
-  README.md         两篇说明、写作顺序、词表规则
-  人物索引.md       141 人的篇目、次数、首末登场、同场关系
-  人界篇/
-    README.md       人界篇人物表与篇内节点
-    韩立/
-      人物志.md     人物小传/主线，可直接续写
-      素材/         时间线、摘录、设定、检索记录
-      小说/         列传、番外、多视角成长线
-    何仙师/ …
-  灵界篇/
-    README.md       灵界篇人物表与篇内节点
-    银月/ …
-B站小说/
-  README.md
-  模板/
-  第001集/
-    素材/           字幕、台词.json、场景.json、导入记录
-    工作单.md       小说化工作单
-    成稿/           01.md、02.md … 每集 1–2 章
-data/
-  00_official/      起点官方章节目录快照（只存目录与试读，不存 VIP 正文）
-  10_normalized/    UTF-8 逐行文本
-  20_canon/         novel.txt、novel.jsonl（机器底本）
-  30_index/         index.json、audit.json、characters.json
-  40_proofread/     校勘工作稿
-corrections/
-  rules/            校勘规则、判据、疑似错字表
-  batches/          AI 校勘批次（in/out）
-  logs/             批次 diff 日志
-  notes/            被移出的作者感言/广告
-tools/
-  mj.py             主 harness
-  anim.py           字幕导入、切场、工作单
-  mjlib/            分章、清洗、审计、人物、校勘、批次
-docs/
-  ROADMAP.md
-  01-原著校勘.md
-  02-动画改编.md
-  03-人物主线.md
-  04-人物列传.md
-  glossary/         人物词表、术语
-  报告/             审计报告、第 1 章样板
-.cursor/
-  rules/            项目规则（总则、校勘、文风、人物）
-  skills/           novel-proofread、animation-novelize、character-codex
-```
+点击目录名可进入该目录查看内部文件；正文中内联的链接直接打开对应文件（说明、索引、报告等）。
+
+### 一级目录
+
+| 目录 | 作用 |
+|---|---|
+| [`原著/`](原著) | 底本与分章成品，校勘的唯一事实来源 |
+| [`列传/`](列传) | 人物目录、人物志、素材与新小说 |
+| [`B站小说/`](B站小说) | 动画小说化：分集目录、模板、参考材料 |
+| [`data/`](data) | 机器底本、索引与校勘工作稿（由 `mj build` / `mj fix` 生成） |
+| [`corrections/`](corrections) | 校勘规则、AI 批次、diff 日志、被移出正文的内容 |
+| [`tools/`](tools) | Python harness、字幕工具与测试 |
+| [`docs/`](docs) | 方法文档、术语表、审计与比对报告 |
+| [`.cursor/`](.cursor) | 项目级 rules 与 skills |
+
+根目录另有 [`AGENTS.md`](AGENTS.md)（Agent 入口）与 [`README.md`](README.md)（本文件）。
+
+### 二级目录
+
+**`原著/`** — [说明](原著/README.md)
+
+- [`原文/`](原著/原文)：底本 txt（UTF-8，校勘已合并）；`备份/` 存历次 merge 快照
+- [`章节/`](原著/章节)：按章拆分的 Markdown，共 2,439 章（`0001.md` 起）
+- [`索引/`](原著/索引)：[章节目录](原著/索引/章节目录.md)、[分卷索引](原著/索引/分卷索引.md)、[缺章清单](原著/索引/缺章清单.md)、`章节索引.csv` / `.json`
+
+**`列传/`** — [说明](列传/README.md) · [人物索引](列传/人物索引.md)
+
+- [`人界篇/`](列传/人界篇)：82 个人物目录（`人物志.md` + `素材/` + `小说/`），篇内人物表见 [README](列传/人界篇/README.md)
+- [`灵界篇/`](列传/灵界篇)：65 个人物目录，篇内人物表与节点见 [README](列传/灵界篇/README.md)
+
+单个人物目录的结构以 [`列传/人界篇/韩立/`](列传/人界篇/韩立) 为范本：`人物志.md`、`素材/`（时间线、摘录、设定、检索记录）、`小说/`。
+
+**`B站小说/`** — [说明](B站小说/README.md)
+
+- [`模板/`](B站小说/模板)：`素材/`、`成稿/` 空架，用于新建分集
+- [`参考/`](B站小说/参考)：[分集目录](B站小说/参考/分集目录.md)、百度百科词条摘录
+- [`第001集/`](B站小说/第001集)：占位分集，含 `素材/`、`成稿/`、`工作单.md`、`meta.json`
+
+**`data/`** — [说明](data/00_official/README.md)
+
+- [`00_official/`](data/00_official)：起点官方章节目录快照（只存目录与试读，不存 VIP 正文）、`volumes.json`、`gaps/`
+- `00_raw/`：原始抓取暂存（当前为空，未纳入版本库，故不加链接）
+- [`10_normalized/`](data/10_normalized)：编码归一化后的逐行文本 `novel.txt`
+- [`20_canon/`](data/20_canon)：机器底本 `novel.txt`、`novel.jsonl`
+- [`30_index/`](data/30_index)：`index.json`、`audit.json`、`characters.json`、`migration.json`
+- [`40_proofread/`](data/40_proofread)：校勘工作稿 `chapters/`、`changes.jsonl`、`state.json`
+
+**`corrections/`**
+
+- [`rules/`](corrections/rules)：[校勘判据](corrections/rules/proofread_guide.md)、`safe_fixes.json`、`typos.json`
+- [`batches/`](corrections/batches)：AI 校勘批次，`in/` 待校、`out/` 已校
+- [`logs/`](corrections/logs)：批次与 merge 的 diff 日志
+- [`notes/`](corrections/notes)：被移出的作者感言与广告
+
+**`tools/`**
+
+- [`mj.py`](tools/mj.py)：主 harness（build / audit / fix / merge / batch）
+- [`anim.py`](tools/anim.py)：字幕导入、切场、工作单
+- [`mjlib/`](tools/mjlib)：分章、清洗、审计、人物、校勘、批次实现
+- [`tests/`](tools/tests)：单元测试
+
+**`docs/`**
+
+- `01-原著校勘.md` … `04-人物列传.md`、[`ROADMAP.md`](docs/ROADMAP.md)：四条工作流的方法与规划
+- [`glossary/`](docs/glossary)：`characters.json`（人物词表）、`non_person_terms.json`、[术语](docs/glossary/术语.md)
+- [`报告/`](docs/报告)：[校勘审计](docs/报告/校勘审计.md)、[官方目录比对](docs/报告/官方目录比对.md)、[第1章校勘样板](docs/报告/第1章校勘样板.md)、[待考人物分析](docs/报告/待考人物分析.md)
+
+**`.cursor/`**
+
+- [`rules/`](.cursor/rules)：总则、校勘、文风、人物四份规则（`00-project` / `10-canon` / `20-prose` / `30-character`）
+- [`skills/`](.cursor/skills)：`novel-proofread`、`animation-novelize`、`character-codex`
 
 ## 快速开始
 
