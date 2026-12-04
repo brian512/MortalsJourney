@@ -253,6 +253,25 @@ SPIRIT_BEATS = """## 篇内节点
 """
 
 
+def bio_progress(arc: str, rows: list[dict]) -> str:
+    """统计该篇人物志的成稿情况：已成稿 / 仍为骨架。"""
+    written = skeleton = 0
+    for row in rows:
+        path = arc_dir(arc) / row["name"] / "人物志.md"
+        if not path.exists():
+            continue
+        if _is_untouched_skeleton(path.read_text(encoding="utf-8")):
+            skeleton += 1
+        else:
+            written += 1
+    total = written + skeleton
+    if total == 0:
+        return "- 人物志：尚无目录（先运行 `python3 tools/mj.py bio`）"
+    if skeleton == 0:
+        return f"- 人物志：{written}/{total} 已成稿，无骨架残留"
+    return f"- 人物志：已成稿 {written} 篇，仍为骨架 {skeleton} 篇"
+
+
 def render_arc_readme(arc: str, entries: list[dict], stats: dict[str, dict]) -> str:
     rows = _arc_rows(entries, stats, arc)
     cross_count = sum(1 for row in rows if row["cross"])
@@ -264,6 +283,7 @@ def render_arc_readme(arc: str, entries: list[dict], stats: dict[str, dict]) -> 
         f"- 人物：{len(rows)} 人，其中跨篇 {cross_count} 人",
         f"- 目录：`列传/{ARC_LABEL[arc]}/<人物>/`",
         "- 跨篇人物只在主篇建目录，另一篇以“跨篇”标注，避免维护两份。",
+        bio_progress(arc, rows),
         "",
     ]
     lines.extend(_volume_table(arc))
